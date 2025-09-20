@@ -34,20 +34,32 @@ indicates the start of that specific dialogue chain. Must be added after each `@
 
 
 ## Actors
-Entities that can speak in a dialogue. Each actor is required to have: 
+Entities that can speak in a dialogue. Each actor can have: 
 * A `Name`
-* A portrait `Image`
+> What it's reffered to in the right-click readout. Can be omitted.
+
+* An `ID`
+> What the actor is referred as in corruskivi
+
+* An`Image`
+> Portrait which appears in the actor's text
+
 * A specific `Type`
+> Adds CSS class to the actor for styling
 
-Actors can also have
 * A `Voice`.
-* A `player` tag
-* A `noProcess` tag
+> The howl that'll play when the actor speaks
 
-The `player` tag decides if the actor is on the left (false) or right (true) side of the dialogue.
-Moth and Interloper are the only actors with the `noProcess` tag set to true. That tag removes any hover definitions from the actor's text
+* A `player` tag
+> Decides if the actor is on the left (false) or right (true) side of the dialogue.
+
+* A `noProcess` tag
+> Removes any hover definitions from the actor's text. Moth and Interloper are the only actors with the `noProcess` tag set to true.
 
 A list of all the actors can be found [here](https://github.com/craftxbox/corruskivi/wiki/Misc#actor-list)
+
+You can also make [custom actors.]()
+
 <p><img width="300" alt="image" src="https://github.com/user-attachments/assets/f7b93208-fc35-46cf-91f8-9217d796693d" /></p>
 
 
