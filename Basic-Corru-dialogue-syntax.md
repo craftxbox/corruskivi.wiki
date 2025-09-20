@@ -9,5 +9,3 @@ Dialogue is written with a tree-like structure, each level of indentation used f
 * 3 indentations: Commands
 
 Every dialogue **must begin with the `start` indicator**. There's no set `end` indicator, end dialogue however you like.
-
-## Annotations
