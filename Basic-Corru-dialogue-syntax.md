@@ -1,3 +1,15 @@
+In this page:
+
+[Introduction]()
+
+[START tag](https://github.com/craftxbox/corruskivi/wiki/Basic-Corru-dialogue-syntax#start)
+
+[Actors](https://github.com/craftxbox/corruskivi/wiki/Basic-Corru-dialogue-syntax#actors)
+
+[Responses](https://github.com/craftxbox/corruskivi/wiki/Basic-Corru-dialogue-syntax#responses)
+
+## Introduction
+
 Dialogue is written with a tree-like structure, each level of indentation used for a specific type of syntax:
 
 * No indentation: dialogue start, annotations and RESPOBJs
