@@ -36,7 +36,7 @@ indicates the start of that specific dialogue chain. Must be added after each `@
 ## Actors
 entities that can speak in a dialogue. Each actor has a `Name`, a portrait `Image`, a specific `Type`, and a `Voice`.
 
-A list of all the actors can be found [Here](TO BE IMPLEMENTED)
+A list of all the actors can be found [here](https://github.com/craftxbox/corruskivi/wiki/Misc#actor-list)
 <p><img width="300" alt="image" src="https://github.com/user-attachments/assets/f7b93208-fc35-46cf-91f8-9217d796693d" /></p>
 
 
