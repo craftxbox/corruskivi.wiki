@@ -7,6 +7,6 @@ _Make, modify, and share your own dialogues, all in the same format [the game](h
 
 ## How to use the tool
 
-* [Basic C.OB dialogue syntax](Basic Corru dialogue syntax)
+* [[Basic Corru dialogue syntax]]
 * Advanced stuff
 * Sample code
