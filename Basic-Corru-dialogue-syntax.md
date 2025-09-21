@@ -2,11 +2,11 @@
 
 Dialogue is written with a tree-like structure, each level of indentation used for a specific type of syntax:
 
-* No indentation: dialogue start, annotations and RESPOBJs
+* No indentation: Dialogue start, annotations and RESPOBJs
 
 * 1 indentation: Actors and Responses
 
-* 2 indentations: dialogue text, what will be shown in the final memoryhole
+* 2 indentations: Dialogue text, what will be shown in the final memoryhole
 
 * 3 indentations: [[Commands]]
 
