@@ -4,7 +4,7 @@ Dialogue is written with a tree-like structure, each level of indentation used f
 
 * No indentation: [Dialogue start](https://github.com/craftxbox/corruskivi/wiki/Basic-Corru-dialogue-syntax#start), annotations and RESPOBJs
 
-* 1 indentation: Actors and Responses
+* 1 indentation: [Actors](https://github.com/craftxbox/corruskivi/wiki/Basic-Corru-dialogue-syntax#actors) and [Responses](https://github.com/craftxbox/corruskivi/wiki/Basic-Corru-dialogue-syntax#responses)
 
 * 2 indentations: Dialogue text, what will be shown in the final memoryhole
 
