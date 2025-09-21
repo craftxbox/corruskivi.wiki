@@ -1,7 +1,3 @@
-
-<img width="300" alt="mindspike logo" src="https://github.com/user-attachments/assets/1416dc17-04ba-4451-bedd-136d1ac79d65" url="https://github.com/craftxbox/corruskivi"/>
-
-
 ***
 ## [[Home]]
 ***
