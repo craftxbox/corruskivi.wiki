@@ -1,3 +1,4 @@
+# Commands
 Commands are lines that start with three levels of indentation which define special actions in the dialogue
 
 ### WAIT::
@@ -59,3 +60,28 @@ Changes how long the 'skipping dialogue' screen gets shown for, in milliseconds.
 
 ### UNREADCHECK::
 Runs javascript to see if a response shows as unread or not
+
+
+
+
+
+# Annotations
+Annotations are inserted on 0 indentations, and start with an `@`.
+They work as code comments, but certain identifiers change how dialogue proceeds.
+
+### @name
+Determines the name of the specified chain
+
+### @background
+Sets background for chain
+
+### @foreground
+Sets foreground (overlaid on top of background) for chain
+
+### @testpath
+On dialogues with multiple choices, you can use @testpath to automatically select a specific dialogue choice.
+Takes two arguments: the index of the choice (starting at 0) and what choice to take (starting at 0, left to right)
+
+### @respobj
+Determines a special chain that contains a questions/answers-type dialogue stream, which you want the reader to refer back to after a set dialogue.
+Used in tandem with the command ::RESPOBJ
