@@ -12,9 +12,6 @@ Adds an HTML class to the dialogue line, which can be used for styling if you're
 ### SHOWONCE::
 Makes the dialogue line or response only show once. once the reader has seen it, it won't show up again 
 
-### CHANGE::
-Changes the chain to the one you specify after it. will cause an error if the chain doesn't exist
-
 ### FAKEEND::
 Only works on responses, it makes the response button look like an end button. it takes a string of text after it, which is what shows underneath the primary text 
 
