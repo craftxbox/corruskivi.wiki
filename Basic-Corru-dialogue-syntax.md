@@ -78,6 +78,8 @@ Usage example:
 
 ### FAKEEND::
 On a new line, after a choice, with a third level of indentation, you can add the FAKEEND:: command to make that choice box look like the game's 'end dialogue' choice box, functionally the same.
+
+Text added after the double colons will show up below the main text
 <p>
 <img width="400" src="https://github.com/user-attachments/assets/0706a3d9-776f-4eac-bd17-7a0aadc420c1" />
 </p>
