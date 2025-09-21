@@ -33,8 +33,6 @@ Pairs with a @respobj annotation, used for recurring or repeating responses that
 
 ***
 
-***
-
 
 
 # Safety-disabled commands
@@ -62,7 +60,8 @@ Changes how long the 'skipping dialogue' screen gets shown for, in milliseconds.
 Runs javascript to see if a response shows as unread or not
 
 
-
+***
+***
 
 
 # Annotations
