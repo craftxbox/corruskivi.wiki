@@ -1,3 +1,4 @@
+#
 # [[Home]]
 ***
 ##  [Basic Corru dialogue syntax](https://github.com/craftxbox/corruskivi/wiki/Basic-Corru-dialogue-syntax)
