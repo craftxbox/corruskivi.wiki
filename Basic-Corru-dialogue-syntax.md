@@ -2,7 +2,7 @@
 
 Dialogue is written with a tree-like structure, each level of indentation used for a specific type of syntax:
 
-* No indentation: Dialogue start, annotations and RESPOBJs
+* No indentation: [Dialogue start](https://github.com/craftxbox/corruskivi/wiki/Basic-Corru-dialogue-syntax#start), annotations and RESPOBJs
 
 * 1 indentation: Actors and Responses
 
