@@ -7,6 +7,4 @@
 
 ***
 
-### [Misc](https://github.com/craftxbox/corruskivi/wiki/Misc)
-
-[Get Help](https://github.com/craftxbox/corruskivi/wiki/Get-Help)
+[Misc](https://github.com/craftxbox/corruskivi/wiki/Misc) // [Get Help](https://github.com/craftxbox/corruskivi/wiki/Get-Help)
