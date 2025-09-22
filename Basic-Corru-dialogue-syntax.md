@@ -2,13 +2,13 @@
 
 Dialogue is written with a tree-like structure, each level of indentation used for a specific type of syntax:
 
-* No indentation: [Dialogue start](https://github.com/craftxbox/corruskivi/wiki/Basic-Corru-dialogue-syntax#start), annotations and RESPOBJs
+* No indentation: [Dialogue start](https://github.com/craftxbox/corruskivi/wiki/Basic-Corru-dialogue-syntax#start), [annotations](https://github.com/craftxbox/corruskivi/wiki/Commands-and-Annotations#annotations) and RESPOBJs
 
 * 1 indentation: [Actors](https://github.com/craftxbox/corruskivi/wiki/Basic-Corru-dialogue-syntax#actors) and [Responses](https://github.com/craftxbox/corruskivi/wiki/Basic-Corru-dialogue-syntax#responses)
 
 * 2 indentations: Dialogue text, what will be shown in the final memoryhole
 
-* 3 indentations: [[Commands]]
+* 3 indentations: [Commands](https://github.com/craftxbox/corruskivi/wiki/Commands-and-Annotations#commands)
 
 Every dialogue **must begin with the `start` indicator**. There's no set `end` indicator, end dialogue however you like.
 
