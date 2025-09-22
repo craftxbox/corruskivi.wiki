@@ -51,7 +51,7 @@ Entities that can speak in a dialogue. Each actor can have:
 
 A list of all the actors can be found [here](https://github.com/craftxbox/corruskivi/wiki/Misc#actor-list)
 
-You can also make [custom actors.]()
+You can also make [custom actors.](https://github.com/craftxbox/corruskivi/wiki/Advanced#custom-actors)
 
 <p><img width="300" src="https://github.com/user-attachments/assets/f7b93208-fc35-46cf-91f8-9217d796693d" /></p>
 
