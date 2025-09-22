@@ -13,6 +13,7 @@ every subsequent definition must be inserted on a new line
 
 Custom actors allow you to create new characters that can be used in dialogues. They can be used in the same way as the base game actors, but with custom names and images. You can also override existing actors. Input must be a JSON object.
 
+Example of an actor:
 ```
 "calli":{
         "name":"calli",
@@ -21,7 +22,9 @@ Custom actors allow you to create new characters that can be used in dialogues. 
 }
 ```
 
-note: the actor's howl must be defined on **custom howls**. if you wish for the actor to have no set howl, just set "voice":false
+Note that the actor's howl must be defined on **custom howls**. if you wish for the actor to have no set howl, just set "voice":false
+
+Refer to the [actors](https://github.com/craftxbox/corruskivi/wiki/Basic-Corru-dialogue-syntax#actors) page for more information on the available arguments
 
 ***
 
