@@ -30,4 +30,15 @@ Refer to the [actors](https://github.com/craftxbox/corruskivi/wiki/Basic-Corru-d
 
 # Custom Howls
 
+Howls are sound effects that play when called using the EXEC::play("howlname").
+Custom howls are called a little differently: EXEC::howlname.play()
 
+Example of a custom howl:
+```
+connectStrike = new Howl({
+    src: ["https://corru.observer/audio/connect_strike.ogg"],
+    rate: 1,
+    volume: 1,
+    loop: false,
+});
+```
