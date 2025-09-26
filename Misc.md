@@ -22,7 +22,84 @@ For the entire actor list with howls and their visuals:
 * `bugout`
 
 ### Actors.ts defined actors
-ummm idk :(
+
+* `sentry`
+* `pilot cyst`
+* `glazika`
+* `god`
+* `friend`
+* `¥Óñ«J`
+* `stupid`
+* `hesitant`
+* `origin`
+* `tired`
+* `guard`
+* `elder`
+* `other`
+* `mind`
+* `other2`
+* `flower`
+* `wiser`
+* `kind`
+* `dog`
+* `cashier`
+* `cousin`
+* `slim streetwalker`
+* `stre wal k`
+* `cloaked streetwalker`
+* `television`
+* `obesk`
+* `something`
+* `isabel_c`
+* `s w   al kk`
+* `drowning`
+* `drowning sourceless`
+* `drowning akizet`
+* `piece`
+* `shelf`
+* `smiling piece`
+* `many-eyed piece`
+* `curled piece`
+* `calm piece`
+* `pleased piece`
+* `weeping piece`
+* `friendly piece`
+* `four-eyed piece`
+* `stacked-eye piece`
+* `council`
+* `isabel`
+* `fairy`
+* `incoviewer`
+* `movefriend`
+* `tozik`
+* `gakvu`
+* `kazki`
+* `bozko`
+* `cavik`
+* `groundsmind`
+* `timestopper`
+* `echo`
+* `aggressor`
+* `itzil`
+* `karik`
+* `itzil quiet`
+* `karik quiet`
+* `miltza`
+* `barfriend`
+* `attendant`
+* `geli`
+* `ik`
+* `kivii`
+* `translation core`
+* `husk`
+* `interviewer`
+* `bsteli`
+* `stowaway`
+* `fungus`
+* `okidoia`
+* `archivist`
+* `telyu`
+* `idril`
 
 ***
 
