@@ -8,6 +8,26 @@ every subsequent definition must be inserted on a new line
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/93052e76-49f1-428b-9f36-2bcf18ac71bb" />
 
 ***
+
+# Howls and Custom Howls
+
+Howls are sound effects that play when called using the EXEC::play("howlname").
+
+A list of all the howls can be found [here]()
+
+Custom howls are called a little differently: EXEC::howlname.play()
+
+Example of a custom howl:
+```
+connectStrike = new Howl({
+    src: ["https://corru.observer/audio/connect_strike.ogg"],
+    rate: 1,
+    volume: 1,
+    loop: false,
+});
+```
+
+***
  
 # Custom Actors
 
@@ -25,20 +45,3 @@ Example of an actor:
 Note that the actor's howl must be defined on **custom howls**. if you wish for the actor to have no set howl, just set "voice":false
 
 Refer to the [actors](https://github.com/craftxbox/corruskivi/wiki/Basic-Corru-dialogue-syntax#actors) page for more information on the available arguments
-
-***
-
-# Custom Howls
-
-Howls are sound effects that play when called using the EXEC::play("howlname").
-Custom howls are called a little differently: EXEC::howlname.play()
-
-Example of a custom howl:
-```
-connectStrike = new Howl({
-    src: ["https://corru.observer/audio/connect_strike.ogg"],
-    rate: 1,
-    volume: 1,
-    loop: false,
-});
-```
