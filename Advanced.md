@@ -13,7 +13,7 @@ every subsequent definition must be inserted on a new line
 
 Howls are sound effects that play when called using the EXEC::play("howlname").
 
-A list of all the howls can be found [here]()
+A list of all the howls can be found [here](https://github.com/craftxbox/corruskivi/wiki/Misc#howl-list)
 
 Custom howls are called a little differently: EXEC::howlname.play()
 
