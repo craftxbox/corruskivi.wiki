@@ -23,3 +23,65 @@ For the entire actor list with howls and their visuals:
 
 ### Actors.ts defined actors
 ummm idk :(
+
+***
+
+## Howl list
+
+Note:: howl with the [1-X] markings must have that either omitted fully (so it'll choose randomly) or fully substituted with a number within that range, inclusive
+
+* talk[1-8]
+* muiToggle
+* muiScanner
+* muiReadout
+* muiHover
+* muiClick
+* criticalError
+* talkhigh[1-8]
+* talklaugh[1-8]
+* talksignal[1-8]
+* hit
+* miss
+* crit
+* chomp
+* stab
+* status
+* shot[1-6]
+* click[1-2]
+* destabilize
+* mend
+* talkcore[1-8]
+* talkgal[1-8]
+* fear
+* guard
+* dull
+* obeskClick
+* obeskHover
+* obeskToggle
+* talkgel[1-8]
+* unitymask
+* realitymask
+* hungermask
+* talkcroak[1-8]
+* talkchoir[1-8]
+* talkflower[1-8]
+* talkfloweralt[1-4]
+* talkfairy[1-8]
+* talkmind[1-8]
+* okidoia[1-4]
+* scarydoia[1-4]
+* laser
+* weirdbuild
+* bingbong
+* megastatus
+* joymask
+* freedommask
+* talkoppress[1-4]
+* talkether[1-8]
+* talkrot[1-8]
+* carstart
+* carstop
+* elevator
+* talkcase[1-8]
+* talkfeed[1-8]
+* __default
