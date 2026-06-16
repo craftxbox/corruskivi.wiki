@@ -23,7 +23,7 @@ connectStrike = new Howl({
     src: ["https://corru.observer/audio/connect_strike.ogg"],
     rate: 1,
     volume: 1,
-    loop: false,
+    loop: false
 });
 ```
 
