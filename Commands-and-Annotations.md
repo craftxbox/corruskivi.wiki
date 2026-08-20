@@ -84,3 +84,6 @@ Takes two arguments: the index of the choice (starting at 0) and what choice to 
 ### @respobj
 Determines a special chain that contains a questions/answers-type dialogue stream, which you want the reader to refer back to after a set dialogue.
 Used in tandem with the command ::RESPOBJ
+
+### @background-behaviour
+Changes how the background loads. can be set to either `preload` (loads with the webpage) or `lazy` (page loads, bg loads when resources are available)
