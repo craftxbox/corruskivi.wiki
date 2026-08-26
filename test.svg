@@ -1,8 +1,1115 @@
-
 <svg fill="none" viewBox="0 0 400 400" width="400" height="400" xmlns="http://www.w3.org/2000/svg">
     <foreignObject width="100%" height="100%">
         <div xmlns="http://www.w3.org/1999/xhtml">
-            <link rel="stylesheet" href="./corru.css"/>
+            <meta http-equiv="Content-Security-Policy"
+                content="default-src 'none'; style-src 'unsafe-inline'; sandbox" />
+            <style>
+/* GENERAL COLORS */
+:root { 
+    --dark-color: black;
+    --bright-color: white;
+    --friend-color: #00ffff;
+    --obesk-color: #ff00ff;
+    --neutral-color: #ffff00;
+    --bastard-color: #ff0066;
+    --fundfriend-color: #00ff66;
+    --baseTransform: translateX(0);
+
+    --bigFont: 20px;
+    --regularFont: 16px;
+    --unitlessHeight: 1080px;
+
+    --contentDialogueOffset: -12.5vw;
+    
+    font-feature-settings: "liga" 0;
+    font-size: var(--regularFont);
+}
+
+.dark-color { color: var(--dark-color); }
+.bright-color { color: var(--bright-color); }
+.friend-color { color: var(--friend-color); }
+.obesk-color { color: var(--obesk-color); }
+.neutral-color { color: var(--neutral-color); }
+.bastard-color { color: var(--bastard-color); }
+.fundfriend-color { color: var(--fundfriend-color); }
+
+.dark-shadow { text-shadow: 1px 1px var(--dark-color); }
+.bright-shadow { text-shadow: 1px 1px var(--bright-color); }
+.friend-shadow { text-shadow: 1px 1px var(--friend-color); }
+.obesk-shadow { text-shadow: 1px 1px var(--obesk-color); }
+.neutral-shadow { text-shadow: 1px 1px #ffff0082; } /* blehh */
+.bastard-shadow { text-shadow: 1px 1px var(--bastard-color); }
+.fundfriend-shadow { text-shadow: 1px 1px var(--fundfriend-color); }
+
+/* fonts */
+@font-face {
+    font-family: 'beech';
+    src: url('./fonts/Beech.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+.beech { font-family: beech, sans-serif }
+
+@font-face {
+    font-family: 'barcode';
+    src: url('./fonts/LibreBarcode128-Regular.woff2') format('woff2'),
+        url('./fonts/LibreBarcode128-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+.barcode { font-family: barcode, sans-serif }
+
+@font-face {
+    font-family: 'barcodetext';
+    src: url('./fonts/LibreBarcode128Text-Regular.woff2') format('woff2'),
+        url('./fonts/LibreBarcode128Text-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+.barcodetext { font-family: barcodetext, sans-serif }
+
+@font-face {
+    font-family: 'spacemono';
+    src: url('./fonts/SpaceMono-Regular.woff2') format('woff2'),
+        url('./fonts/SpaceMono-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'spacemono';
+    src: url('./fonts/SpaceMono-Bold.woff2') format('woff2'),
+        url('./fonts/SpaceMono-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+.spacemono { font-family: spacemono, sans-serif }
+
+@font-face {
+    font-family: 'bastard';
+    src: url('./fonts/newspaper.woff2') format('woff2'),
+        url('./fonts/newspaper.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+.bastard-font { font-family: bastard, sans-serif; font-size: 2.5em; line-height: 1.25em; }
+
+@font-face {
+    font-family: 'intrusive';
+    src: url('./fonts/flanfont.woff2') format('woff2'),
+        url('./fonts/flanfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'corruicons';
+    src:  url('./fonts/corruicons.eot?6mcqel');
+    src:  url('./fonts/corruicons.eot?6mcqel#iefix') format('embedded-opentype'),
+    url('./fonts/corruicons.ttf?6mcqel') format('truetype'),
+    url('./fonts/corruicons.woff?6mcqel') format('woff'),
+    url('./fonts/corruicons.svg?6mcqel#icomoon') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'ruined';
+    src: url('./fonts/RuinedSerif.woff2') format('woff2'),
+        url('./fonts/RuinedSerif.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'ruined';
+    src: url('./fonts/RuinedSerifIta.woff2') format('woff2'),
+        url('./fonts/RuinedSerifIta.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+.ruined-text {
+    font-family: ruined;
+    text-transform: uppercase;
+    color: var(--bright-color);
+    font-size: 2em;
+}
+
+
+/* CSS RESET */
+* {box-sizing: border-box}
+a,abbr,acronym,address,applet,article,aside,audio,b,big,blockquote,body,canvas,caption,center,cite,code,dd,del,details,dfn,div,dl,dt,em,embed,fieldset,figcaption,figure,footer,form,h1,h2,h3,h4,h5,h6,header,hgroup,html,i,iframe,img,ins,kbd,label,legend,li,mark,menu,nav,object,ol,output,p,pre,q,ruby,s,samp,section,small,span,strike,strong,sub,summary,sup,table,tbody,td,tfoot,th,thead,time,tr,tt,u,ul,var,video{margin:0;padding:0;border:0;font-size:100%;font:inherit;vertical-align:baseline}article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section{display:block}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:after,blockquote:before,q:after,q:before{content:'';content:none}table{border-collapse:collapse;border-spacing:0}
+
+::selection {
+	background-color: transparent;
+    color: inherit;
+}
+
+img::selection {
+	background-color: transparent;
+}
+
+input::selection, textarea::selection {
+    background-color: var(--dark-color);
+    color: var(--neutral-color)
+}
+
+em {
+    font-style: italic;
+}
+
+/* GLOBAL ANIMATIONS */
+@keyframes SPIN {
+    0% { transform: var(--baseTransform) rotate(0deg) }
+    100% { transform: var(--baseTransform) rotate(360deg) }
+}
+
+@keyframes SPIN-Y {
+    0% { transform: var(--baseTransform) rotateY(0deg) }
+    100% { transform: var(--baseTransform) rotateY(360deg) }
+}
+
+@keyframes STATIC {
+	0% { transform: translate(0, 0) }
+	10% { transform: translate(-10%, -7%) }
+	20% { transform: translate(-15%, 6%) }
+	30% { transform: translate(8%, -18%) }
+	40% { transform: translate(-10%, -3%) }
+	50% { transform: translate(5%, -13%) }
+	60% { transform: translate(10%, 2%) }
+	70% { transform: translate(2%, -10%) }
+	80% { transform: translate(15%, 0) }
+	90% { transform: translate(0, 15%) }
+	100% { transform: translate(0, 0) }
+}
+
+.shake-anim {
+    animation: SHAKE 100ms linear infinite;
+}
+
+@keyframes SHAKE {
+    0% { transform: var(--baseTransform) translate(0px, 1px) rotate(0deg); }
+    10% { transform: var(--baseTransform) translate(-1px, -1px) rotate(1deg); }
+    20% { transform: var(--baseTransform) translate(-2px, 1px) rotate(-1deg); }
+    30% { transform: var(--baseTransform) translate(2px, 2px) rotate(0deg); }
+    40% { transform: var(--baseTransform) translate(2px, -1px) rotate(-1deg); }
+    50% { transform: var(--baseTransform) translate(-1px, 1px) rotate(1deg); }
+    60% { transform: var(--baseTransform) translate(-2px, 4px) rotate(0deg); }
+    70% { transform: var(--baseTransform) translate(1px, 1px) rotate(1deg); }
+    80% { transform: var(--baseTransform) translate(-1px, -1px) rotate(-1deg); }
+    90% { transform: var(--baseTransform) translate(1px, 2px) rotate(0deg); }
+    100% { transform: var(--baseTransform) translate(1px, -2px) rotate(1deg); }
+}
+
+@keyframes BIGSHAKE {
+    0% { transform: var(--baseTransform) translate(0px, 5px) rotate(0deg); }
+    10% { transform: var(--baseTransform) translate(-5px, -5px) rotate(1deg); }
+    20% { transform: var(--baseTransform) translate(-10px, 5px) rotate(-1deg); }
+    30% { transform: var(--baseTransform) translate(10px, 10px) rotate(0deg); }
+    40% { transform: var(--baseTransform) translate(10px, -5px) rotate(-1deg); }
+    50% { transform: var(--baseTransform) translate(-5px, 5px) rotate(1deg); }
+    60% { transform: var(--baseTransform) translate(-10px, -5px) rotate(0deg); }
+    70% { transform: var(--baseTransform) translate(5px, 5px) rotate(1deg); }
+    80% { transform: var(--baseTransform) translate(-5px, -5px) rotate(-1deg); }
+    90% { transform: var(--baseTransform) translate(5px, 10px) rotate(0deg); }
+    100% { transform: var(--baseTransform) translate(5px, -10px) rotate(1deg); }
+}
+
+@keyframes OMEGASHAKE {
+    0% { transform: var(--baseTransform) translate(10vw, 10vh) rotate(0deg); }
+    10% { transform: var(--baseTransform) translate(25vw, 1vh) rotate(3deg); }
+    20% { transform: var(--baseTransform) translate(5vw, 5vh) rotate(-3deg); }
+    30% { transform: var(--baseTransform) translate(-25vw, 25vh) rotate(0deg); }
+    40% { transform: var(--baseTransform) translate(-10vw, -5vh) rotate(-3deg); }
+    50% { transform: var(--baseTransform) translate(-10vh, 10vh) rotate(3deg); }
+    60% { transform: var(--baseTransform) translate(-20vh, 40vh) rotate(0deg); }
+    70% { transform: var(--baseTransform) translate(10vh, 10vh) rotate(3deg); }
+    80% { transform: var(--baseTransform) translate(-10vh, -10vh) rotate(-3deg); }
+    90% { transform: var(--baseTransform) translate(10vh, 15vh) rotate(0deg); }
+    100% { transform: var(--baseTransform) translate(10vh, -20vh) rotate(3deg); }
+}
+
+@keyframes HOVER {
+    0% { transform: var(--baseTransform) translateY(5%) }
+    100% { transform: var(--baseTransform) translateY(-5%) }
+}
+
+@keyframes TINYHOVER {
+    0% { transform: var(--baseTransform) translateY(1%) }
+    100% { transform: var(--baseTransform) translateY(-1%) }
+}
+
+@keyframes TINYSWAY {
+    0% { transform: var(--baseTransform) rotate(-1deg) }
+    100% { transform: var(--baseTransform) rotate(1deg) }
+}
+
+@keyframes GROWPULSE {
+    0% { transform: scale(0.001); opacity: 0;}
+    50% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0;}
+}
+
+.refresh-anim {
+    animation: REFRESH 1ms;
+}
+
+@keyframes REFRESH {
+    0% { transform: var(--baseTransform, translateY(0)) translateY(-1px); }
+    100% { transform: var(--baseTransform, translateY(0))  translatey(0px); }
+}
+
+/* DIALOGUE MENU */
+.in-dialogue #dialogue-box {
+    transform: translateX(0vw);
+    pointer-events: initial;
+}
+
+#dialogue-box {
+    width: 30vw;
+    padding: 0;
+    padding-bottom: 15vh;
+    transform: translateX(50vw);
+    z-index: 20;
+}
+
+body[state="corru-loaded"].in-dialogue #dialogue-box {
+    z-index: 30;
+}
+
+#dialogue-box.dialogue-click-proceed {
+    cursor: pointer;
+}
+
+#dialogue-box.dialogue-click-proceed::after {
+    content: "VVV CLICK/ENTER TO PROCEED VVV";
+    display: block;
+    width: 100%;
+    text-align: center;
+    animation: click-to-proceed 1s linear infinite;
+}
+
+#dialogue-box.can-skip::before {
+    content: "LINEAR STREAM SEGMENT - SKIPPABLE WITH ESC";
+    display: block;
+    text-align: center;
+    padding: 0.5em;
+    color: var(--neutral-color);
+    font-size: 0.75rem;
+    opacity: 0.5;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--dark-color);
+}
+
+@keyframes click-to-proceed {
+    0% { opacity: 0; transform: translateY(-10px)}
+    25% { opacity: 1; transform: translateY(-5px)}
+    50% { opacity: 1; transform: translateY(0px)}
+    75% { opacity: 1; transform: translateY(5px)}
+    100% { opacity: 0; transform: translateY(10px)}
+}
+
+.in-menu #content {
+    transform: translateX(var(--contentDialogueOffset));
+}
+
+.dialogue-message, .dialogue-actor {
+    --color: var(--bright-color);
+    --background: var(--dark-color);
+    font-size: 1rem;
+    letter-spacing: 0.25px;
+    color: var(--color);
+    margin: 0.3rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(-120%);
+    transition: transform 400ms ease-in-out;
+}
+
+.dialogue-actor {
+    transition: transform 400ms ease-in-out, max-height 200ms ease-in-out;
+    max-height: 600px;
+    overflow: hidden;
+}
+
+.dialogue-menu .dialogue-actor:not(.chosen) {
+    max-height: 0px;
+}
+
+.dialogue-actor.chosen span:not(.chosen) {
+    opacity: 0.25;
+}
+
+.dialogue-options > span.chosen {
+    color: var(--bright-color);
+    background: var(--dark-color);
+}
+
+.dialogue-message.sent, .dialogue-actor.sent, .dialogue-message.from-player.sent {
+    transform: translateX(0%);
+}
+
+.dialogue-message .dialogue-text {
+    flex-basis: 70%;
+    flex-grow: 1;
+    display: block;
+    border: 1px solid;
+    border-color: inherit;
+    padding: 0.6em;
+    margin: 0.6em;
+    background: var(--background);
+    color: var(--color);
+    position: relative;
+    word-break: break-word;
+    line-height: 1.1;
+}  
+  
+.dialogue-text p {
+    word-break: break-word;
+    margin: 0.6rem 0;
+}
+
+.dialogue-text p:last-child {
+    margin-bottom: 0;
+}
+
+.dialogue-text p:first-child {
+    margin-top: 0;
+} 
+
+.dialogue-portrait {
+    flex-basis: 15%;
+    border-radius: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-color: inherit;
+    background-size: cover;
+    background-position: center;
+}
+
+.dialogue-portrait::after {
+    content: "";
+    display: block;
+    padding-top: 93%;
+    width: 100%;
+    border-radius: 100%;
+    background-image: var(--background-image);
+    background-size: cover;
+    border-color: inherit;
+    border-style: double;
+}
+
+.dialogue-portrait::before {
+    content: "";
+    position: absolute;
+    right: -0.95em;
+    height: calc(100% - 5em);
+    width: 50%;
+    border: 0.32rem double;
+    border-left: unset;
+    border-top-left-radius: 100%;
+    border-bottom-left-radius: 100%;
+    border-color: var(--color);
+    z-index: -1;
+    border-color: inherit;
+}
+
+.from-player.dialogue-message .dialogue-text {
+    text-align: right;
+    align-items: flex-end;    
+}
+
+.from-player.dialogue-message, .dialogue-actor {
+    transform: translateX(120%);
+    transform-origin: right;
+}
+
+.from-player .dialogue-portrait, .dialogue-actor .dialogue-portrait {
+    order: 2;
+}
+
+.from-player .dialogue-portrait:before, .dialogue-actor .dialogue-portrait:before {
+    right: unset;
+    left: -0.95em;
+    border-top-left-radius: unset;
+    border-bottom-left-radius: unset;
+    border-top-right-radius: 100%;
+    border-bottom-right-radius: 100%;
+}
+
+#dialogue-menu {
+    margin-top: 1em;
+    border-top: 1vh double var(--bright-color);
+}
+
+.dialogue-menu {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.dialogue-actor .dialogue-portrait {
+    flex-basis: 10%;
+}
+  
+.dialogue-options {
+    flex-basis: 70%;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    border: 0.32rem double;
+    padding: 0.25rem;
+    margin: 0.25rem;
+    background: var(--dark-color);
+    border-color: inherit;
+    text-align: center;
+}  
+  
+.dialogue-options .reply {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: var(--bright-color);
+    color: var(--dark-color);
+    padding: 0.32rem;
+    margin: 0.32rem;
+    border: 0.32rem double;
+    border-color: inherit;
+    transition: opacity 200ms ease-in-out, transform 200ms ease-in-out;
+}
+
+.reply[read="hidden"] { /* the read state is hidden - meaning it's a dynamic option */
+    border-radius: 20px;
+    border-bottom-style: ridge;
+    border-bottom-color: var(--neutral-color)
+}
+
+.reply[read="read"] { /* the read state is true - meaning it's been read already */
+    border-top-right-radius: 20px;
+    border-right-color: var(--obesk-color);
+}
+
+.reply[read="unread"] { /* the read state is false - meaning it's not read yet */
+    border-top-left-radius: 20px;
+    border-left-color: var(--friend-color);
+    box-shadow: -5px 0px 5px var(--friend-color)
+}
+
+.reply[read="within"] { /* the read state is kinda false - meaning it has something within that hasn't been used yet */
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;  
+    box-shadow: 0 -2px 10px var(--friend-color);
+    border-right-color: var(--obesk-color);
+    border-left-color: var(--friend-color);
+}
+
+/* certain "changeread" replies like moth's questions get special styling to signify they're a little unique*/
+.reply.changeread[read] {
+    border-radius: 20px;
+    border: 5px double;
+    border-bottom-style: ridge;
+}
+.reply.changeread[read="read"] {border-bottom-color: var(--obesk-color); border-bottom-width: 3px;}
+.reply.changeread[read="unread"], .reply.changeread[read="within"] {border-bottom-color: var(--friend-color)}
+
+.dialogue-options .reply:hover {
+    transform: translateY(-0.32rem);
+}
+
+.dialogue-options .reply::after {
+    display: block;
+    font-size: 0.63rem;
+}
+  
+.dialogue-options .reply.end-reply {
+    background: var(--dark-color);
+    color: var(--bright-color);
+}
+
+.dialogue-options .reply.end-reply::after {
+    content: attr(endtext);
+}
+
+/* global actors */
+.dialogue-message.actor-sourceless {
+    text-align: center;
+    text-transform: uppercase;
+    --background: var(--bright-color);
+    --color: var(--dark-color);
+}
+
+.actor-sourceless .dialogue-text {
+    align-items: center;
+    text-transform: uppercase;
+}
+
+.readout-log .sourceless [definition], #dialogue-box .sourceless [definition]:not(.reply), .sourceless.message [definition] {
+    border-bottom: 2px dashed;
+    margin-bottom: 2px;
+}
+
+.actor-moth .dialogue-portrait::after {
+    background: url(./img/sprites/moth/mothman.gif), linear-gradient(to bottom, rgba(255, 255, 255, 0.71), var(--friend-color));
+    background-size: 150%, auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+}
+
+.dialogue-message.actor-self {
+    --background: var(--bright-color);
+    --color: var(--dark-color);
+    font-family: barcodetext;
+    align-items: center;
+    font-size: 2.5rem;
+}
+
+.dialogue-message.actor-self .dialogue-text {
+    padding: 0.33em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.dialogue-message.actor-sys {
+    --color: var(--dark-color);
+    --background: linear-gradient(0deg, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 40%, rgba(255,255,255,1) 60%, rgba(255,255,255,0) 100%), url(./img/textures/warp.png), url(./img/textures/static.gif);
+    border-color: var(--bright-color);
+    font-family: barcodetext, monospace;
+    font-size: 2.3rem;
+    text-shadow: 0px 0px var(--neutral-color); /* adjustment by octo */
+}
+
+.actor-sys .dialogue-portrait::after {
+    background-position: center;
+    background: url(./img/mui/mindspikelogoactive.gif), url(./img/textures/static.gif);
+    background-size: 100%;
+    background-position: center;
+    animation: SPIN 30s linear infinite;
+}
+
+.actor-sys .dialogue-text {
+    text-align: center;
+    align-items: center;
+    line-height: 1.25em;
+    background-size: auto 100%;
+}
+
+.actor-movefriend, .actor-timestopper, .timestopper {
+    text-transform: uppercase;
+}
+
+.dialogue-message.obesk {
+    --background: url(./img/textures/corruripple.gif);
+    --color: var(--obesk-color);
+    text-shadow: 1px 1px var(--bright-color);
+    font-size: 1.25em;
+    letter-spacing: 0.25em;
+}
+
+.dialogue-message.obesk [definition] {
+    border-bottom: 1px dashed var(--bright-color) !important;    
+}
+
+.dialogue-message.uppercase {
+    text-transform: uppercase;
+}
+
+.obesk .dialogue-portrait {
+    background-image: url(./img/textures/corruripple.gif);
+    background-size: cover;
+    border-radius: 100%;
+}
+
+.dialogue-message.qou, .dialogue-message.larval {
+    --background: var(--dark-color);
+    text-shadow: unset;
+    letter-spacing: 0;
+    font-size: 1em;
+    line-height: 1.5em;
+    text-transform: lowercase;
+}
+
+.dialogue-message.larval {
+    font-size: 1rem;
+}
+
+.larval .dialogue-portrait, .larval.message img {
+    background-image: url(./img/textures/ccontours.gif);
+}
+
+.qou .dialogue-portrait {
+    background-image: url(./img/textures/corrurippletran.gif);
+    background-color: var(--bright-color);
+}
+
+.blocker .dialogue-portait {
+    background-image: url(./img/textures/blocker.gif);
+}
+
+.dialogue-message.qou.akizet {
+    letter-spacing: 0.25em;
+}
+
+.funfriend .dialogue-portrait::after {
+    background-position: center;
+    background-size: 150%;
+}
+
+.funfriend .dialogue-text {
+    background-image: url(./img/textures/static.gif);
+    background-position: center;
+    background-size: 100%;
+    text-shadow: 1px 1px var(--dark-color), 2px 2px 2px var(--friend-color);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+#dialogue-box .funfriend [definition] {
+    border-bottom: 2px dashed var(--dark-color) !important;
+}
+
+.funfriend.message, .message.uppercase {
+    text-transform: uppercase;
+}
+
+.actor-unknown, .readout-log .message.velzie {
+    --background: var(--bright-color);
+    --color: var(--dark-color);
+    font-family: beech;
+    text-transform: lowercase;
+    letter-spacing: 0.25em;
+    font-size: 1.5em;
+    text-align: center;
+}
+
+.actor-unknown .dialogue-portrait::after {
+    background-color: var(--bright-color);
+    background-size: 25%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.readout-log .message.velzie {
+    background: white;
+    color: black;
+    text-align: center;
+}
+
+#readout .message.velzie, .readout-log .message.velzie img, .readout-log .message.velzie h2 {
+    display: none;
+}
+
+.dialogue-message.incoherent .dialogue-text, 
+.readout-log .message.incoherent {
+    text-shadow: 1px 1px var(--dark-color), 2px 2px var(--dark-color), 2px 2px var(--dark-color), 2px 2px var(--dark-color);
+    letter-spacing: 0.75em;
+    background: url(./img/textures/fadein.gif), url(./img/textures/corruripplegrayscale.gif);
+    background-size: 150%, auto;
+}
+
+.dialogue-message.incoherent-mild .dialogue-text,
+.readout-log .message.incoherent-mild {
+    letter-spacing: 0.25em;
+}
+
+.dialogue-message.actor-echo, .message.actor-echo {
+    --background: var(--bright-color);
+    --color: var(--dark-color);
+    text-shadow: 1px 1px var(--friend-color);
+    border-color: var(--friend-color);
+    font-size: 1em;
+    letter-spacing: 0.1em;
+}
+
+.dialogue-message.bstrd .dialogue-portrait::after {
+    background-size: 125%;
+    background-position: center;
+}
+
+.dialogue-message.bstrd, .message.bstrd {
+    --bright-color: var(--bastard-color);
+}
+
+.dialogue-message.actor-bsteli {
+    --color: var(--bastard-color);
+    --background: linear-gradient(0deg, rgba(0,0,0,0.79) 0%, rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgba(0,0,0,0.9) 100%), url(./img/textures/stun.gif);
+}
+
+.dialogue-message.bstrd .dialogue-text, .dialogue-message.actor-bsteli.expression__bstrd .dialogue-text {
+    font-family: bastard;
+    font-size: 3em;
+    margin: 0.5rem;
+    padding: 0.3em;
+    background-image: linear-gradient(0deg, rgba(0,0,0,0.79) 0%, rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgba(0,0,0,0.9) 100%), url(./img/textures/stun.gif);
+}
+
+.dialogue-message.bstrd .dialogue-portrait::before {
+    width: 100%;
+    right: 0;
+    border-radius: 0;
+    transform: translateX(100%);
+}
+
+.dialogue-message.bstrd, .message.bstrd {
+    color: var(--bright-color);
+}  
+    
+.message.bstrd img {
+    border-radius: 100%;
+}
+
+.message.bstrd p {
+    font-family: bastard;
+    font-size: 3em;
+    line-height: 1em;
+}
+
+.bstrd [definition] {
+    border-bottom: 2px dashed;
+    padding-bottom: 5px;
+}
+
+.dialogue-message.actor-okidoia,
+.dialogue-message.mutter,
+.message[actor="okidoia"] {
+    text-align: center;
+    z-index: -1;
+    position: relative;
+}
+
+.dialogue-message.actor-okidoia {
+    transform: unset;
+    transition: opacity 800ms ease-in-out;
+    opacity: 0;
+}
+
+.dialogue-message.actor-okidoia.sent {
+    opacity: 1;
+}
+
+.actor-okidoia .dialogue-text, 
+.dialogue-message.mutter .dialogue-text,
+.message[actor="okidoia"] {
+    border: unset;
+    background: transparent;
+    color: var(--dark-color);
+    letter-spacing: 0.5em;
+    text-shadow: 1px 1px var(--friend-color), -1px 1px var(--neutral-color), 1px -1px var(--obesk-color), -1px -1px var(--obesk-color);
+    position: relative;
+    z-index: unset;
+    padding: 1em 0.6em;
+    font-size: 1.25em;
+    text-transform: unset;
+}
+
+.actor-okidoia .dialogue-text::after, 
+.dialogue-message.mutter .dialogue-text::after,
+.message.mutter::after,
+.message[actor="okidoia"]::after {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 150%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: url(./img/mui/text/okiblock.gif);
+    z-index: -2;
+    background-size: 100% 100%;
+    pointer-events: none;
+}
+
+.actor-okidoia span[definition] {
+    border-bottom: 1px dashed black !important;
+}
+
+.actor-okidoia.expression__dark span[definition] {
+    border-bottom: 1px dashed white !important;
+}
+
+.message[actor="okidoia"] h2 {
+    display: none;  
+}
+
+.message.mutter, .message[actor="okidoia"] {
+    overflow: visible !important;
+} 
+
+.message[actor="okidoia"] {
+    font-size: 1.5em;
+}
+
+.dialogue-message.mutter {
+    color: var(--bright-color);
+    letter-spacing: 5px;
+}
+
+.dialogue-message.mutter .dialogue-text {
+    text-shadow: unset;
+    background: var(--dark-color);
+    color: var(--bright-color);
+    font-size: 1em;
+    letter-spacing: unset;
+}
+
+.message.mutter {
+    background: black;
+    transform: unset !important;
+    position: relative;
+    border: unset !important;
+    color: var(--bright-color) !important;
+}
+
+.dialogue-message.mutter .dialogue-text::after,
+.message.mutter::after {
+    background-image: url(./img/mui/text/okiblockdark.gif);
+    z-index: -1;
+}
+
+.obesk.echo .definition {
+    --bright-color: var(--dark-color);
+}
+
+.message.metafiend {
+    color: white;
+    background: blue;
+    border-style: dashed;
+    padding-bottom: 10px;
+    font-family: cursive;
+}
+
+.message.metafiend img {
+    animation: SHAKE 0.25s linear infinite;
+    border-radius: 100%;
+}
+
+.message.metafiend h2 {
+    font-size: 1rem;
+    font-family: cursive;
+}
+
+.dialogue-message.incoherenthello .dialogue-text, .readout-log .message.incoherenthello {
+    text-shadow: unset;
+    min-height: 150px;
+    color: transparent;
+    border-color: var(--bright-color);
+    background-image: url(./img/local/uncosm/hello.gif);
+    background-size: 100% 100%;
+    background-position: center;
+    background-color: black;
+}
+
+.dialogue-message.awakened,
+.message.awakened {
+    --background: url(./img/textures/spotgradientinversewhite.gif), url(./img/local/uncosm/ozo/ozospiral_text.png), white;
+    --color: var(--neutral-color);
+}
+
+.dialogue-message.awakened .dialogue-text,
+.message.awakened {
+    --color: var(--dark-color);
+    letter-spacing: 0.2em;
+    background-position: center left;
+    background-size: cover, cover;
+    box-shadow: 0px 0px 5px var(--neutral-color);
+    border-color: var(--neutral-color);
+    text-shadow: 2px 2px var(--neutral-color);
+}
+
+.message.awakened {
+    background: var(--background);
+    color: var(--color);
+    background-position: center left;
+    background-size: cover, auto;
+}
+
+.readout-log .awakened [definition], #dialogue-box .awakened [definition]:not(.reply), .awakened.message [definition] {
+    border-bottom: 2px black dashed;
+}
+
+.dialogue-message.drowning .dialogue-text, 
+.readout-log .message.drowning {
+    text-shadow: 1px 1px var(--dark-color), 2px 2px var(--dark-color), 2px 2px var(--dark-color), 2px 2px var(--dark-color);
+    letter-spacing: 0.25em;
+    background: url(./img/textures/fadein.gif), url(./img/textures/corruripplegrayscale.gif);
+    background-size: 150%, auto;
+}
+
+.dialogue-message.drowning_scared .dialogue-text, 
+.readout-log .message.drowning_scared {
+    letter-spacing: 0.5em;
+}
+
+.dialogue-message.drowning_panic .dialogue-text, 
+.readout-log .message.drowning_panic {
+    letter-spacing: 0.75em;
+}
+
+.dialogue-message.drowning_sourceless .dialogue-text, 
+.readout-log .message.drowning_sourceless {
+    text-align: center;
+    background: var(--dark-color);
+    color: var(--bright-color);
+    text-transform: uppercase;
+    letter-spacing: 0.125em;
+    background: url(./img/textures/fadein.gif), url(./img/textures/corruripplegrayscale.gif);
+    background-size: 100%, auto;
+    filter: invert(1)
+}
+
+/* IMAGE MODIFIERS. TODO: STANDARDIZE THIS SHIT YO */
+.menu .portrait-round img { border-radius: 100%; }
+.menu .portrait-bright img, .portrait-bright .dialogue-portrait::after { background-color: var(--bright-color) }
+.menu .portrait-dark img, .portrait-dark .dialogue-portrait::after { background-color: var(--dark-color) }
+.menu .portrait-blocker img, .portrait-blocker .dialogue-portrait { background-image: url(./img/textures/blocker.gif)}
+.menu .portrait-ripple img { background-image: url(./img/textures/corruripple.gif)}
+.menu .portrait-darkripple img { background-image: url(./img/textures/corruripplegrayscale.gif)}
+.menu .portrait-static img { background-image: url(./img/textures/static.gif)}
+.menu .portrait-darkstatic img, .portrait-darkstatic .dialogue-portrait { background-image: url(./img/textures/badstatic.gif)}
+.menu .portrait-fear img { background-image: url(./img/textures/fear.gif); background-size: cover;}
+.menu .portrait-cover img { object-fit: cover }
+.menu .portrait-contain img { object-fit: contain }
+.menu .portrait-auto img, .portrait-auto .dialogue-portrait::after { object-fit: none; background-size: auto; }
+.menu .portrait-top img { object-position: top }
+.menu .portrait-topish img { object-position: 50% 20% }
+.menu .portrait-center img, .portrait-center .dialogue-portrait::after { object-position: center; background-position: center; }
+.menu .portrait-centertop img { object-position: center 35% }
+.menu .portrait-bottom img { object-position: bottom }
+.menu .portrait-centerlow img { object-position: center 65% }
+.menu .portrait-bw img { filter: grayscale(1) contrast(2) }
+.menu .portrait-haze img, .menu .portrait-haze .dialogue-portrait { background: url(./img/textures/memoryhaze.gif); background-size: cover; }
+.menu .portrait-spectral img, .menu .portrait-spectral .dialogue-portrait {
+    background: url(./img/textures/spotgradientinversetiny.gif);
+    background-color: var(--bright-color);
+    background-position: center;
+    background-size: 120%;
+}
+
+.portrait-cover .dialogue-portrait::after { background-position: center; background-size: cover; }
+.portrait-top .dialogue-portrait::after { background-position: top; }
+
+/* definition box */
+#definition-box {
+    position: fixed;
+    top: 0;
+    left: 0;
+    max-width: 45vw;
+    z-index: 10000;
+    transform: 
+        translate(
+            calc(  (var(--x) * 1px)   +   ((var(--xFlip) * (100% + 2em)) + 1em)  ), 
+            calc(  (var(--y) * 1px)   +   ((var(--yFlip) * (100% + 2em)) + 1em)  )
+        );
+    pointer-events: none;
+    transition: opacity 400ms ease-in-out, transform 50ms linear;
+    background: var(--dark-color);
+    color: var(--bright-color);
+    padding: 0.63rem;
+    font-family: spacemono;
+    font-size: 0.75rem;
+    border: 1px dashed;
+    line-height: 1.2em;
+}
+
+#definition-box.slow {
+    transition: opacity 400ms ease-in-out, transform 250ms linear;
+}
+
+#definition-box:not(.active) {
+    opacity: 0;
+}
+
+#definition-box[for="regular"] {
+    white-space: pre-line;
+}
+
+#definition-box[for="action"] {
+    padding: 0.75em;
+    color: var(--neutral-color);
+}
+
+#definition-box[for="tile"] {
+    opacity: 0;
+    background: #000000d1; /* cheating but the UI being nice is imore important */
+    padding: 0;
+    border: unset;
+}
+
+.mui-active #definition-box[for="tile"].active {
+    opacity: 1;
+}
+
+#definition-box[for="status"] {
+    padding: 0;
+    border: unset;
+}
+
+#definition-box[for=status] .actiondef-statuses {
+    margin-top: 0;
+    line-height: 1.5em;
+}
+
+
+#dialogue-box .dialogue-message.mindspike [definition] {
+    border-bottom-color: black;
+}
+
+/* COMMON CORRU ELEMENTS */
+.code {
+    display: inline-block;
+    padding: 2.5px 5px;
+    background: url(./img/textures/corrurippletran.gif), white !important;
+    background-position: center !important;
+    color: var(--dark-color) !important;
+    border: 1px solid var(--neutral-color) !important;
+    margin: 2.5px;
+}
+
+.portal {
+    position: absolute;
+    z-index: 1;
+}
+
+.portal figure {
+    width: 100%;
+    height: 100%;
+    border-radius: 100%;
+    background: var(--portalImg);
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.portal figure::after {
+    content: "";
+    width: 200%;
+    height: 200%;
+    position: absolute;
+    pointer-events: none;
+    background-image: url(./img/sprites/misc/sphereframe.gif);
+    background-size: contain;
+    background-position: center;
+    animation: SHAKE 15S ease-in-out INFINITE alternate;
+}
+                </style>
             <div class="dialogue-message actor-moth external moth sent">
                 <div class="dialogue-portrait"></div>
                 <div class="dialogue-text">
