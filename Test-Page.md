@@ -1,1 +1,1 @@
-<img src="https://transfur.science/1gc99802">
+<img src="./test.svg">
