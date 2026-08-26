@@ -21,6 +21,9 @@ Only works on responses, it makes the response button look like an end button. i
 ### HIDEREAD::
 Only works in responses, it will hide if the response has been used before. It'll show up with a yellow underline like 'dynamic' responses 
 
+### SILENT::
+Silences the actor's voice for this dialogue line. Useful if you want to use [Basic howls](./Advanced#howls-and-custom-howls) to prevent the noises from conflicting.
+
 ### SHOWIF::
 Shows specific dialogue if condition is met.
 
